@@ -156,7 +156,7 @@ echo "</pre>";
 
 // Advanced
 echo "The most expensive product in each category";
-$stmt = $DB->query("SELECT categories.name AS category_name, p.name AS most_expensive_product FROM products p
+$stmt = $DB->query("SELECT categories.name AS category_name, p.name AS most_expensive_product, p.price FROM products p
                     JOIN categories
                     ON p.category_id = categories.id
                     WHERE p.price = (SELECT MAX(price) FROM products
@@ -204,8 +204,6 @@ echo "</pre>";
 
 echo "The products whose price is above the average price of their own category";
 $stmt = $DB->query("SELECT p.name, p.price FROM products p
-                    JOIN categories
-                    ON p.category_id = categories.id
                     WHERE p.price > (SELECT AVG(price) FROM products
                                     WHERE category_id = p.category_id)
                     ");
@@ -223,7 +221,7 @@ $stmt = $DB->query("SELECT c.name AS customer_name, p.name AS product_name, oi.q
                     ON oi.product_id = p.id
                     WHERE oi.quantity = (SELECT MAX(order_items.quantity)
                                         FROM orders
-                                        JOIN order_items order_items
+                                        JOIN order_items
                                         ON orders.id = order_items.order_id
                                         WHERE orders.customer_id = c.id);
                     ");
